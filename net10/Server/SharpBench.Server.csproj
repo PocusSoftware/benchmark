@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CitizenFX.Base" Version="0.0.4-alpha" />
+    <PackageReference Include="CitizenFX.FiveM.Server" Version="0.0.4-alpha" />
+    <PackageReference Include="CitizenFX.FiveM.Shared" Version="0.0.4-alpha" />
+  </ItemGroup>
+
+</Project>
