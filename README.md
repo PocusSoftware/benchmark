@@ -9,7 +9,9 @@ Ran with the following specs:
 
 - CPU: `Intel Core i7-12700F`
 - GPU: `NVIDIA GeForce RTX 2080`
-- RAM: `64 GB`
+- RAM: `64 GB 4800Mhz DDR5`
+- Server build: `139`
+- Client build: `138`
 
 ### Resource Monitor Overhead
 
