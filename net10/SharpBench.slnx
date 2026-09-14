@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="Client/SharpBench.Client.csproj" />
-  <Project Path="Server/SharpBench.Server.csproj" />
-</Solution>

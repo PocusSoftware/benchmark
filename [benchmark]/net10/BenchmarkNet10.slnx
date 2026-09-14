@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Client/BenchmarkNet10.Client.csproj" />
+  <Project Path="Server/BenchmarkNet10.Server.csproj" />
+</Solution>

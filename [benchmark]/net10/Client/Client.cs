@@ -1,43 +1,41 @@
 ﻿using CitizenFX.FiveM.Client;
-using CitizenFX.FiveM.Shared;
 using CitizenFX.FiveM.Shared.Script;
 using System.Numerics;
 using System.Text;
 
-namespace SharpBench.Client;
+namespace BenchmarkNet10.Client;
 
 public class Client : IScript
 {
-    private const int MARKER_TYPE = 28;
-
     public Client()
     {
-        SharedAPI.OnEvent("bench", Benchmark);
     }
 
-    private async Task Benchmark()
+    [OnCommand("benchmark_client_net10", Restricted = false)]
+    private void OnBenchmarkCommand(string rawIterationCount = "")
     {
-        API.Log.Info("c# started");
+        bool ok = int.TryParse(rawIterationCount, out int iterationCount) && iterationCount > 0;
+        _ = Benchmark(ok ? iterationCount : 1_000_000);
+    }
 
-        var interationCount = Native.GetConvarInt("benchmark_iterationCount", 1_000_000);
+    private async Task Benchmark(int iterationCount)
+    {
+        API.Log.Info("benchmark started");
+
         var playerPed = Native.PlayerPedId();
 
         {
-            Vector3 coords = Native.GetEntityCoords(playerPed, false);
-            var cx = coords.X;
-            var cy = coords.Y;
-            var cz = coords.Z;
             Native.ProfilerEnterScope("Game Natives: Void Return Type");
-            for (int i = 0; i < interationCount; i++)
+            for (int i = 0; i < iterationCount; i++)
             {
-                Native.DrawMarker(MARKER_TYPE, cx, cy, cz, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.3f, 0.2f, 0.15f, 30, 150, 30, 222, false, false, 0, true, null, null, false);
+                Native.SetWaypointOff();
             }
             Native.ProfilerExitScope();
         }
 
         {
             Native.ProfilerEnterScope("Game Natives: Number Return Type");
-            for (int i = 0; i < interationCount; i++)
+            for (int i = 0; i < iterationCount; i++)
             {
                 var _ = Native.PlayerPedId();
             }
@@ -46,7 +44,7 @@ public class Client : IScript
 
         {
             Native.ProfilerEnterScope("Game Natives: String Return Type");
-            for (int i = 0; i < interationCount; i++)
+            for (int i = 0; i < iterationCount; i++)
             {
                 var _ = Native.GetPlayerName(-1);
             }
@@ -54,8 +52,8 @@ public class Client : IScript
         }
 
         {
-            Native.ProfilerEnterScope("Game Natives: Vec Return Type");
-            for (int i = 0; i < interationCount; i++)
+            Native.ProfilerEnterScope("Game Natives: Vector Return Type");
+            for (int i = 0; i < iterationCount; i++)
             {
                 var _ = Native.GetEntityCoords(playerPed, true);
             }
@@ -64,7 +62,7 @@ public class Client : IScript
 
         {
             Native.ProfilerEnterScope("Cfx Natives: Void Return Type");
-            for (int i = 0; i < interationCount; i++)
+            for (int i = 0; i < iterationCount; i++)
             {
                 Native.CancelEvent();
             }
@@ -73,26 +71,27 @@ public class Client : IScript
 
         {
             Native.ProfilerEnterScope("Cfx Natives: Number Return Type");
-            for (int i = 0; i < interationCount; i++)
+            for (int i = 0; i < iterationCount; i++)
             {
-                var _ = Native.GetNumResources();
+                var _ = Native.GetInstanceId();
             }
             Native.ProfilerExitScope();
         }
     
         {
             Native.ProfilerEnterScope("Cfx Natives: String Return Type");
-            for (int i = 0; i < interationCount; i++)
+            for (int i = 0; i < iterationCount; i++)
             {
                 var _ = Native.GetGameName();
             }
             Native.ProfilerExitScope();
         }
 
-        {
+        // skip too many iterations to prevent crash
+        if (iterationCount < 100_000) {
             Native.ProfilerEnterScope("String Concatenation (Simple)");
             string str = "";
-            for (int i = 0; i < interationCount; i++)
+            for (int i = 0; i < iterationCount; i++)
             {
                 str += "a";
             }
@@ -102,7 +101,7 @@ public class Client : IScript
         {
             Native.ProfilerEnterScope("String Concatenation (Optimized)");
             StringBuilder strBuilder = new();
-            for (int i = 0; i < interationCount; i++)
+            for (int i = 0; i < iterationCount; i++)
             {
                 strBuilder.Append("a");
             }
@@ -114,7 +113,7 @@ public class Client : IScript
             var pos1 = new Vector2(123, 123);
             var pos2 = new Vector2(321, 321);
             Native.ProfilerEnterScope("Vector2 Math");
-            for (int i = 0; i < interationCount; i++)
+            for (int i = 0; i < iterationCount; i++)
             {
                 float _ = Vector2.Distance(pos1, pos2);
             }
@@ -125,13 +124,13 @@ public class Client : IScript
             var pos1 = new Vector3(123, 123, 123);
             var pos2 = new Vector3(321, 321, 321);
             Native.ProfilerEnterScope("Vector3 Math");
-            for (int i = 0; i < interationCount; i++)
+            for (int i = 0; i < iterationCount; i++)
             {
                 float _ = Vector3.Distance(pos1, pos2);
             }
             Native.ProfilerExitScope();
         }
 
-        API.Log.Info("c# ended");
+        API.Log.Info("benchmark ended");
     }
 }

@@ -1,18 +1,12 @@
-RegisterCommand('benchmark_server', function()
-    TriggerEvent('bench')
-end, false)
-
 local CancelEvent = CancelEvent
-local GetNumResources = GetNumResources
+local GetInstanceId = GetInstanceId
 local GetGameName = GetGameName
 
-local function bench()
-    print('lua started')
-
-    local iterationCount = GetConvarInt("benchmark_iterationCount", 1000000)
+local function benchmark(iterationCount)
+    print('benchmark started')
 
     do
-        ProfilerEnterScope("Cfx Natives: Void Return Type")
+        ProfilerEnterScope('Cfx Natives: Void Return Type')
         for _ = 0, iterationCount do
             CancelEvent()
         end
@@ -20,15 +14,15 @@ local function bench()
     end
 
     do
-        ProfilerEnterScope("Cfx Natives: Number Return Type")
+        ProfilerEnterScope('Cfx Natives: Number Return Type')
         for _ = 0, iterationCount do
-            local _ = GetNumResources()
+            local _ = GetInstanceId()
         end
         ProfilerExitScope()
     end
 
     do
-        ProfilerEnterScope("Cfx Natives: String Return Type")
+        ProfilerEnterScope('Cfx Natives: String Return Type')
         for _ = 0, iterationCount do
             local _ = GetGameName()
         end
@@ -36,7 +30,7 @@ local function bench()
     end
 
     do
-        ProfilerEnterScope("String Concatenation (Simple)")
+        ProfilerEnterScope('String Concatenation (Simple)')
         local str = ''
         for _ = 0, iterationCount do
             str = str .. 'a'
@@ -45,7 +39,7 @@ local function bench()
     end
 
     do
-        ProfilerEnterScope("String Concatenation (Optimized)")
+        ProfilerEnterScope('String Concatenation (Optimized)')
         local strs = {}
         for i = 1, iterationCount + 1 do
             strs[i] = 'a'
@@ -57,7 +51,7 @@ local function bench()
     do
         local pos1 = vector2(123, 123)
         local pos2 = vector2(321, 321)
-        ProfilerEnterScope("Vector2 Math")
+        ProfilerEnterScope('Vector2 Math')
         for _ = 1, iterationCount do
             local _ = #(pos1 - pos2)
         end
@@ -67,14 +61,22 @@ local function bench()
     do
         local pos1 = vector3(123, 123, 123)
         local pos2 = vector3(321, 321, 321)
-        ProfilerEnterScope("Vector3 Math")
+        ProfilerEnterScope('Vector3 Math')
         for _ = 1, iterationCount do
             local _ = #(pos1 - pos2)
         end
         ProfilerExitScope()
     end
 
-    print('lua ended')
+    print('benchmark ended')
 end
 
-AddEventHandler('bench', bench)
+RegisterCommand('benchmark_server_lua54_oal', function(_, args)
+    if not GetConvar('version', ''):find('v1.0.0.') then
+        print('this benchmark is for fivem legacy')
+        return
+    end
+
+    local iterationCount = tonumber(args[1])
+    benchmark((iterationCount ~= nil and iterationCount > 0) and iterationCount or 1000000)
+end, false)

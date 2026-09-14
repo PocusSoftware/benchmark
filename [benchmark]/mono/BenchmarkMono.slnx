@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Client/BenchmarkMono.Client.csproj" />
+  <Project Path="Server/BenchmarkMono.Server.csproj" />
+</Solution>

@@ -6,14 +6,14 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "SharpBench.Client/1.0.0": {
+      "BenchmarkNet10.Server/1.0.0": {
         "dependencies": {
           "CitizenFX.Base": "0.0.4-alpha",
-          "CitizenFX.FiveM.Client": "0.0.4-alpha",
+          "CitizenFX.FiveM.Server": "0.0.4-alpha",
           "CitizenFX.FiveM.Shared": "0.0.4-alpha"
         },
         "runtime": {
-          "SharpBench.Client.dll": {}
+          "BenchmarkNet10.Server.dll": {}
         }
       },
       "CitizenFX.Base/0.0.4-alpha": {
@@ -27,12 +27,12 @@
           }
         }
       },
-      "CitizenFX.FiveM.Client/0.0.4-alpha": {
+      "CitizenFX.FiveM.Server/0.0.4-alpha": {
         "dependencies": {
           "CitizenFX.FiveM.Shared": "0.0.4-alpha"
         },
         "runtime": {
-          "lib/net10.0/CitizenFX.FiveM.Client.dll": {
+          "lib/net10.0/CitizenFX.FiveM.Server.dll": {
             "assemblyVersion": "1.0.0.0",
             "fileVersion": "1.0.0.0"
           }
@@ -80,7 +80,7 @@
     }
   },
   "libraries": {
-    "SharpBench.Client/1.0.0": {
+    "BenchmarkNet10.Server/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
@@ -92,12 +92,12 @@
       "path": "citizenfx.base/0.0.4-alpha",
       "hashPath": "citizenfx.base.0.0.4-alpha.nupkg.sha512"
     },
-    "CitizenFX.FiveM.Client/0.0.4-alpha": {
+    "CitizenFX.FiveM.Server/0.0.4-alpha": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-K+kPbyfAae79MayvGQjw8U5YmvA34hW1WvnWUqhuLbjW3BRszD6aMp7FwrldWms4xzjKuXzisyuRYFrxks7vgQ==",
-      "path": "citizenfx.fivem.client/0.0.4-alpha",
-      "hashPath": "citizenfx.fivem.client.0.0.4-alpha.nupkg.sha512"
+      "sha512": "sha512-iwLxmSkyydP4vpJHzjheyzmw2xiIGuWyQsS05EoU+/pU19BH5QNHvEr3hS4V13xT8IlNL6XgDFO4Nzc+arKAZA==",
+      "path": "citizenfx.fivem.server/0.0.4-alpha",
+      "hashPath": "citizenfx.fivem.server.0.0.4-alpha.nupkg.sha512"
     },
     "CitizenFX.FiveM.Shared/0.0.4-alpha": {
       "type": "package",
