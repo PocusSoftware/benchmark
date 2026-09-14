@@ -24,8 +24,8 @@ Ran with the following specs:
 - RAM: `64 GB 4800Mhz DDR5`
 - Legacy server: `35945`
 - Legacy client: `35945`
-- Server build: `139`
-- Client build: `138`
+- Enhanced server: `139`
+- Enhanced client: `138`
 
 ### Resource Monitor Overhead
 
@@ -116,14 +116,15 @@ msec when not actively running any code.
 
 ## Running
 
-1. Run `profiler record 500`.
-2. Run `benchmark_<platform>_<runtime> [iterationCount]`.
+1. Install and ensure `[benchmark]`.
+2. Run `profiler record 500`.
+3. Run `benchmark_<platform>_<runtime> [iterationCount]`.
     - Iteration count is 1,000,000 by default.
     - Platform is either `client` or `server`.
     - Runtime is the name of a resource in `./[benchmarks]/`, e.g. `lua54`, `lua54_oal`, `mono`, `node26`, etc.
     - Examples: `benchmark_client_lua54_oal`, `benchmark_server_net10`
-3. Wait for the profiler to finish.
-4. Run `profiler view`.
+4. Wait for the profiler to finish.
+5. Run `profiler view`.
 
 [avarianknight/cfx-runtime-benchmarks]: https://github.com/AvarianKnight/cfx-runtime-benchmarks
 [citizenfx/rfc#510]: https://github.com/citizenfx/rfc/discussions/510
