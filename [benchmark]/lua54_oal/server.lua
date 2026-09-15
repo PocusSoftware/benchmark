@@ -52,7 +52,7 @@ local function benchmark(iterationCount)
         local pos1 = vector2(123, 123)
         local pos2 = vector2(321, 321)
         ProfilerEnterScope('Vector2 Math')
-        for _ = 1, iterationCount do
+        for _ = 0, iterationCount do
             local _ = #(pos1 - pos2)
         end
         ProfilerExitScope()
@@ -62,7 +62,7 @@ local function benchmark(iterationCount)
         local pos1 = vector3(123, 123, 123)
         local pos2 = vector3(321, 321, 321)
         ProfilerEnterScope('Vector3 Math')
-        for _ = 1, iterationCount do
+        for _ = 0, iterationCount do
             local _ = #(pos1 - pos2)
         end
         ProfilerExitScope()

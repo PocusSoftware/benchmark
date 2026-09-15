@@ -31,9 +31,11 @@ Ran with the following specs:
 
 > [!NOTE]
 > This does not necessarily indicate the performance of a runtime!
+> This overhead is often caused by the resource monitor itself or the running
+> machine, and can usually be ignored.
 
-This is the overhead that a runtime may show in the resource monitor for CPU
-msec when not actively running any code.
+This is an overhead that the resource monitor may show for a runtime in the CPU
+msec when not actively running code.
 
 #### Client
 
@@ -46,9 +48,9 @@ msec when not actively running any code.
 > [!NOTE]
 > Enhanced runtimes are not included, as svgui does not seem to exist there.
 
-| Lua 5.4 (L) | Node.js 26 (L) | Mono (L) | .NET 10.0 (L) |
+| Lua 5.4 (L) | Lua 5.4 OAL (L) | Node.js 26 (L) | Mono (L) |
 |---|---|---|---|
-| 0.00ms | 0.00ms | 0.30ms | 0.00ms |
+| 0.00ms | 0.00ms | 0.00ms | 0.30ms |
 
 ### Client Benchmarks
 
@@ -121,7 +123,7 @@ msec when not actively running any code.
 3. Run `benchmark_<platform>_<runtime> [iterationCount]`.
     - Iteration count is 1,000,000 by default.
     - Platform is either `client` or `server`.
-    - Runtime is the name of a resource in `./[benchmarks]/`, e.g. `lua54`, `lua54_oal`, `mono`, `node26`, etc.
+    - Runtime is the name of a resource in `[benchmark]`, e.g. `lua54`, `lua54_oal`, `mono`, `node26`, etc.
     - Examples: `benchmark_client_lua54_oal`, `benchmark_server_net10`
 4. Wait for the profiler to finish.
 5. Run `profiler view`.
