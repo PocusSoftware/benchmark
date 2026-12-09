@@ -8,64 +8,69 @@
     ".NETCoreApp,Version=v10.0": {
       "BenchmarkNet10.Server/1.0.0": {
         "dependencies": {
-          "CitizenFX.Base": "0.0.4-alpha",
-          "CitizenFX.FiveM.Server": "0.0.4-alpha",
-          "CitizenFX.FiveM.Shared": "0.0.4-alpha"
+          "CitizenFX.Base": "0.0.5-alpha",
+          "CitizenFX.FiveM.Server": "0.0.5-alpha",
+          "CitizenFX.FiveM.Shared": "0.0.5-alpha"
         },
         "runtime": {
           "BenchmarkNet10.Server.dll": {}
         }
       },
-      "CitizenFX.Base/0.0.4-alpha": {
+      "CitizenFX.Base/0.0.5-alpha": {
         "dependencies": {
-          "MessagePack": "3.1.7"
+          "MessagePack": "3.1.12"
         },
         "runtime": {
           "lib/net10.0/CitizenFX.Base.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
+            "fileVersion": "1.0.0.0",
+            "localPath": "CitizenFX.Base.dll"
           }
         }
       },
-      "CitizenFX.FiveM.Server/0.0.4-alpha": {
+      "CitizenFX.FiveM.Server/0.0.5-alpha": {
         "dependencies": {
-          "CitizenFX.FiveM.Shared": "0.0.4-alpha"
+          "CitizenFX.FiveM.Shared": "0.0.5-alpha"
         },
         "runtime": {
           "lib/net10.0/CitizenFX.FiveM.Server.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
+            "fileVersion": "1.0.0.0",
+            "localPath": "CitizenFX.FiveM.Server.dll"
           }
         }
       },
-      "CitizenFX.FiveM.Shared/0.0.4-alpha": {
+      "CitizenFX.FiveM.Shared/0.0.5-alpha": {
         "dependencies": {
-          "CitizenFX.Base": "0.0.4-alpha"
+          "CitizenFX.Base": "0.0.5-alpha"
         },
         "runtime": {
           "lib/net10.0/CitizenFX.FiveM.Shared.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
+            "fileVersion": "1.0.0.0",
+            "localPath": "CitizenFX.FiveM.Shared.dll"
           }
         }
       },
-      "MessagePack/3.1.7": {
+      "MessagePack/3.1.12": {
         "dependencies": {
-          "MessagePack.Annotations": "3.1.7",
+          "MessagePack.Annotations": "3.1.12",
           "Microsoft.NET.StringTools": "17.11.4"
         },
         "runtime": {
           "lib/net9.0/MessagePack.dll": {
-            "assemblyVersion": "3.1.7.0",
-            "fileVersion": "3.1.7.0"
+            "assemblyVersion": "3.1.12.0",
+            "fileVersion": "3.1.12.0",
+            "localPath": "MessagePack.dll"
           }
         }
       },
-      "MessagePack.Annotations/3.1.7": {
+      "MessagePack.Annotations/3.1.12": {
         "runtime": {
           "lib/netstandard2.0/MessagePack.Annotations.dll": {
-            "assemblyVersion": "3.1.7.0",
-            "fileVersion": "3.1.7.0"
+            "assemblyVersion": "3.1.12.0",
+            "fileVersion": "3.1.12.0",
+            "localPath": "MessagePack.Annotations.dll"
           }
         }
       },
@@ -73,7 +78,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.NET.StringTools.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "17.11.4.40609"
+            "fileVersion": "17.11.4.40609",
+            "localPath": "Microsoft.NET.StringTools.dll"
           }
         }
       }
@@ -85,40 +91,40 @@
       "serviceable": false,
       "sha512": ""
     },
-    "CitizenFX.Base/0.0.4-alpha": {
+    "CitizenFX.Base/0.0.5-alpha": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-MXwcmmqLFCAmF2u/w41ANL7WZSawbGmbYlk/bEZWPCNg2etXA09/lsAykpew5bJFAdeGf+rXbPf1H9KNWPCR5w==",
-      "path": "citizenfx.base/0.0.4-alpha",
-      "hashPath": "citizenfx.base.0.0.4-alpha.nupkg.sha512"
+      "sha512": "sha512-KBgVS0xRZbz4BsF2h4XVuBoYEVZQqMUQmCkSvoFUWE1ERBpOt/GO6G1ZP9r3VKBskbAYO5aak6TD43IqfmbD6Q==",
+      "path": "citizenfx.base/0.0.5-alpha",
+      "hashPath": "citizenfx.base.0.0.5-alpha.nupkg.sha512"
     },
-    "CitizenFX.FiveM.Server/0.0.4-alpha": {
+    "CitizenFX.FiveM.Server/0.0.5-alpha": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-iwLxmSkyydP4vpJHzjheyzmw2xiIGuWyQsS05EoU+/pU19BH5QNHvEr3hS4V13xT8IlNL6XgDFO4Nzc+arKAZA==",
-      "path": "citizenfx.fivem.server/0.0.4-alpha",
-      "hashPath": "citizenfx.fivem.server.0.0.4-alpha.nupkg.sha512"
+      "sha512": "sha512-nMja7DipX9eY5LjY8nz8s42QEF8asftvxoc+nD6gMZigmOmi78tLQBwQ1/1uTCu/UewituRfjvjru++IF7YFiA==",
+      "path": "citizenfx.fivem.server/0.0.5-alpha",
+      "hashPath": "citizenfx.fivem.server.0.0.5-alpha.nupkg.sha512"
     },
-    "CitizenFX.FiveM.Shared/0.0.4-alpha": {
+    "CitizenFX.FiveM.Shared/0.0.5-alpha": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-R0Dpoau0ZmlKlPCSMA7iqMqdUY6SS3e8Hebw4uzrY6h4ycC1D5aq1IAncYYd4H3xf8deBPm4hw71plI798XmOQ==",
-      "path": "citizenfx.fivem.shared/0.0.4-alpha",
-      "hashPath": "citizenfx.fivem.shared.0.0.4-alpha.nupkg.sha512"
+      "sha512": "sha512-WO+A4ayzAtinsNJPDBMhyZ1HtbJaY4QNIQ25FbIC9cN3JAlzjNJxvkS9EFb9jtReCvXFwly+QsC8IHuDUwO6/g==",
+      "path": "citizenfx.fivem.shared/0.0.5-alpha",
+      "hashPath": "citizenfx.fivem.shared.0.0.5-alpha.nupkg.sha512"
     },
-    "MessagePack/3.1.7": {
+    "MessagePack/3.1.12": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-gXpifaxbhfBqh8bVToQn9j+OgCnhXWMbRCV7RQIbCVa9CNJG1fY6oHAYYl+ER3Tb9uUIHiQ5QbGiGwwFhoagbA==",
-      "path": "messagepack/3.1.7",
-      "hashPath": "messagepack.3.1.7.nupkg.sha512"
+      "sha512": "sha512-m1QEsd59gUj82ji5tEQbZiyjV6y0F7cYfGVhil6pAlNZpyzR7ze9TucMu4lPpi8cZAV8aNl3D9/T9J1HbFz15Q==",
+      "path": "messagepack/3.1.12",
+      "hashPath": "messagepack.3.1.12.nupkg.sha512"
     },
-    "MessagePack.Annotations/3.1.7": {
+    "MessagePack.Annotations/3.1.12": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-IW1yX9viarFl/Dsio5G+pM90JkOSW4xhAiJcKxPPF5rzyp2/yCpieWju8G99QLEmaQeze2uQMEskUBA59YZmkw==",
-      "path": "messagepack.annotations/3.1.7",
-      "hashPath": "messagepack.annotations.3.1.7.nupkg.sha512"
+      "sha512": "sha512-LdI67sY7F3KK+JsrG02+DP1XFkowaZSoyfL2M88hjm1MOOsjf8amBLAJolV+zxoPUZf3uGbKzq1cMQD8PlpSpA==",
+      "path": "messagepack.annotations/3.1.12",
+      "hashPath": "messagepack.annotations.3.1.12.nupkg.sha512"
     },
     "Microsoft.NET.StringTools/17.11.4": {
       "type": "package",

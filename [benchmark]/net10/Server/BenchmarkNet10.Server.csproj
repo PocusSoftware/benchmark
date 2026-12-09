@@ -8,9 +8,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="CitizenFX.Base" Version="0.0.4-alpha" />
-    <PackageReference Include="CitizenFX.FiveM.Server" Version="0.0.4-alpha" />
-    <PackageReference Include="CitizenFX.FiveM.Shared" Version="0.0.4-alpha" />
+    <PackageReference Include="CitizenFX.Base" Version="0.0.5-alpha" />
+    <PackageReference Include="CitizenFX.FiveM.Server" Version="0.0.5-alpha" />
+    <PackageReference Include="CitizenFX.FiveM.Shared" Version="0.0.5-alpha" />
   </ItemGroup>
 
 </Project>
